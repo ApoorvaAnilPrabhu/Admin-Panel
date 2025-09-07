@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}View Vehicles{% endblock %}
+{% block content %}
+<div class="container">
+    <h2 class="mb-4">Available Vehicles</h2>
+
+    <!-- Search Form -->
+    <form method="POST" action="{{ url_for('search') }}" class="search-form mb-4">
+        <div class="row">
+            <div class="col-md-3">
+                <label for="location" class="form-label">Location</label>
+                <input type="text" class="form-control" id="location" name="location" value="{{ search_params.location if search_params else '' }}" required>
+            </div>
+            <div class="col-md-3">
+                <label for="car_type" class="form-label">Vehicle Type</label>
+                <select class="form-select" id="car_type" name="car_type">
+                    <option value="car" {% if search_params and search_params.vehicle_type == 'car' %}selected{% endif %}>Car</option>
+                    <option value="bike" {% if search_params and search_params.vehicle_type == 'bike' %}selected{% endif %}>Bike</option>
+                    <option value="scooty" {% if search_params and search_params.vehicle_type == 'scooty' %}selected{% endif %}>Scooty</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label d-block"> </label>
+                <button type="submit" class="btn btn-primary">Search</button>
+            </div>
+        </div>
+    </form>
+
+    <!-- Vehicles List -->
+    {% if cars %}
+        <div class="row">
+            {% for car in cars %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                    {% if car.image_data and not car.is_default_image %}
+    <img src="{{ url_for('get_image', car_id=car._id) }}" class="card-img-top" alt="{{ car.car_name }}" style="height: 200px; object-fit: cover;">
+{% endif %}
+
+
+                        <div class="card-body">
+                            <h5 class="card-title">{{ car.car_name }}</h5>
+                            <p class="card-text">
+                                <strong>Brand:</strong> {{ car.brand }}<br>
+                                <strong>Model:</strong> {{ car.model }}<br>
+                                <strong>Year:</strong> {{ car.year }}<br>
+                                <strong>Type:</strong> {{ car.car_type | capitalize }}<br>
+                                <strong>Fuel Type:</strong> {{ car.fuel_type | capitalize }}<br>
+                                <strong>Price/Day:</strong> ₹{{ car.price_per_day }}<br>
+                                <strong>Location:</strong> {{ car.location }}<br>
+                                <strong>Available:</strong> {{ 'Yes' if car.available else 'No' }}
+                            </p>
+                            <a href="{{ url_for('car_details', car_id=car._id) }}" class="btn btn-info">View Details</a>
+
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No vehicles found. Try adjusting your search criteria.</p>
+    {% endif %}
+
+    <!-- User Bookings (if any) -->
+    {% if bookings %}
+        <h2 class="mt-5 mb-4">My Bookings</h2>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Vehicle</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Location</th>
+                        <th>Total Price</th>
+                        <th>Status</th>
+                        <th>Created At</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                        <tr>
+                            <td>{{ booking.vehicle_name }}</td>
+                            <td>{{ booking.start_date }}</td>
+                            <td>{{ booking.end_date }}</td>
+                            <td>{{ booking.location }}</td>
+                            <td>₹{{ booking.total_price }}</td>
+                            <td>{{ booking.status }}</td>
+                            <td>{{ booking.created_at }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

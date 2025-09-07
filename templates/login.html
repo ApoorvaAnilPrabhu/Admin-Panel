@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+{% block content %}
+<style>
+    .login-container {
+        backdrop-filter: blur(10px);
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        margin-top: 50px;
+        margin-bottom: 50px;
+    }
+
+    h2 {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 600;
+        color: #4facfe;
+        text-align: center;
+    }
+
+    .form-label {
+        font-family: 'Poppins', sans-serif;
+        font-weight: 500;
+        color: #333;
+    }
+
+    .form-control {
+        font-family: 'Poppins', sans-serif;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 12px;
+        transition: all 0.3s ease;
+        background: rgba(255, 255, 255, 0.8);
+    }
+
+    .form-control:focus {
+        border-color: #4facfe;
+        box-shadow: 0 0 10px rgba(79, 172, 254, 0.5);
+        transform: scale(1.02);
+        background: rgba(255, 255, 255, 1);
+    }
+
+    .btn-primary {
+        font-family: 'Poppins', sans-serif;
+        background: #4facfe;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 0;
+        width: 100%;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+        background: #0056b3;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 86, 179, 0.3);
+    }
+
+    @media (max-width: 768px) {
+        .login-container {
+            padding: 20px;
+            margin: 20px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+        }
+
+        .form-control {
+            padding: 10px;
+        }
+    }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="login-container">
+            <h2 class="mb-4">Login</h2>
+            <form method="POST" action="{{ url_for('login') }}">
+                <div class="mb-3">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" class="form-control" id="username" name="username" required>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" class="form-control" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

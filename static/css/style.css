@@ -1,0 +1,212 @@
+body {
+    background-color: #f8f9fa;
+    font-family: 'Poppins', sans-serif;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: #ffffff !important;
+    transition: color 0.3s ease;
+}
+
+.navbar-brand:hover {
+    color: #00d4ff !important;
+}
+
+header {
+    background: linear-gradient(90deg, #007bff, #00d4ff);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.card-img-top, .bg-secondary {
+    height: 200px;
+    object-fit: cover;
+    transition: opacity 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card:hover .card-img-top, .card:hover .bg-secondary {
+    opacity: 0.9;
+}
+
+.alert {
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+footer a {
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    text-decoration: underline;
+    color: #00d4ff !important;
+}
+
+.table-responsive {
+    max-height: 500px;
+    overflow-y: auto;
+    border-radius: 8px;
+}
+
+.table {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.table th, .table td {
+    vertical-align: middle;
+}
+
+.nav-tabs .nav-link {
+    color: #007bff;
+    border-radius: 8px 8px 0 0;
+    transition: all 0.3s ease;
+}
+
+.nav-tabs .nav-link.active {
+    color: #fff;
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.nav-tabs .nav-link:hover {
+    background-color: #e9ecef;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 86, 179, 0.3);
+}
+
+.vehicle-image {
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.form-control, .form-select {
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #4facfe;
+    box-shadow: 0 0 10px rgba(79, 172, 254, 0.5);
+}
+
+.search-form .form-control, .search-form .form-select {
+    border: 1px solid #ced4da;
+}
+
+.search-form .btn {
+    width: 100%;
+}
+
+.notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -10px;
+    background-color: #dc3545;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 0.8rem;
+}
+
+.dropdown-menu {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+    .card-img-top, .bg-secondary {
+        height: 150px;
+    }
+
+    .vehicle-image {
+        max-height: 300px;
+    }
+
+    .search-form .col-md-3, .search-form .col-md-2 {
+        margin-bottom: 10px;
+    }
+
+    .search-form .btn {
+        width: 100%;
+    }
+}
+.notification-badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    font-size: 0.75rem;
+    padding: 2px 6px;
+}
+
+.notification-item {
+    font-size: 0.9rem;
+    padding: 12px 16px;
+    transition: background-color 0.2s;
+}
+
+.notification-item.unread {
+    font-weight: 500;
+}
+
+.notification-item:hover {
+    background-color: #f8f9fa;
+}
+
+.dropdown-menu {
+    max-height: 400px;
+    overflow-y: auto;
+}
+.notification-badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    font-size: 0.75rem;
+    padding: 2px 6px;
+}
+
+.notification-item {
+    font-size: 0.9rem;
+    padding: 12px 16px;
+    transition: background-color 0.2s;
+}
+
+.notification-item.unread {
+    font-weight: 500;
+}
+
+.notification-item:hover {
+    background-color: #f8f9fa;
+}
+
+.dropdown-menu {
+    max-height: 400px;
+    overflow-y: auto;
+}

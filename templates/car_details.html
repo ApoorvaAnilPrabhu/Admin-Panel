@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Vehicle Details - {{ car.car_name }}{% endblock %}
+{% block content %}
+<div class="container">
+    <h2 class="mb-4">{{ car.car_name }}</h2>
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            {% if car.image_data %}
+                <img src="{{ url_for('get_image', car_id=car._id) }}" alt="{{ car.car_name }}" class="img-fluid vehicle-image">
+            {% else %}
+                <div class="bg-secondary rounded vehicle-image"></div>
+            {% endif %}
+        </div>
+        <div class="col-md-6">
+            <p><strong>Brand:</strong> {{ car.brand }}</p>
+            <p><strong>Model:</strong> {{ car.model }}</p>
+            <p><strong>Type:</strong> {{ car.car_type | capitalize }}</p>
+            <p><strong>Fuel Type:</strong> {{ car.fuel_type | capitalize }}</p>
+            <p><strong>Year:</strong> {{ car.year }}</p>
+            <p><strong>Mileage:</strong> {{ car.mileage }} km/l or km/kWh</p>
+            <p><strong>Seating Capacity:</strong> {{ car.seating_capacity }}</p>
+            <p><strong>Price per Day:</strong> ₹{{ car.price_per_day }}</p>
+            <p><strong>Location:</strong> {{ car.location }}</p>
+            <p><strong>Availability:</strong> {{ 'Available' if car.available else 'Not Available' }}</p>
+            <p><strong>Features:</strong> {{ car.features | join(', ') if car.features else 'None' }}</p>
+            <p><strong>Description:</strong> {{ car.description or 'No description available' }}</p>
+        </div>
+    </div>
+
+    {% if session.username and car.available %}
+        <h3 class="mt-5 mb-3">Book This Vehicle</h3>
+        <form action="{{ url_for('book_vehicle', car_id=car._id) }}" method="POST" class="needs-validation" novalidate>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label for="start_date" class="form-label">Start Date & Time</label>
+                    <input type="datetime-local" class="form-control" id="start_date" name="start_date" required>
+                    <div class="invalid-feedback">Please select a valid start date and time.</div>
+                </div>
+                <div class="col-md-6">
+                    <label for="end_date" class="form-label">End Date & Time</label>
+                    <input type="datetime-local" class="form-control" id="end_date" name="end_date" required>
+                    <div class="invalid-feedback">Please select a valid end date and time.</div>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="location_address" class="form-label">Pickup Address</label>
+                <input type="text" class="form-control" id="location_address" name="location_address" placeholder="Enter pickup address" required>
+                <div class="invalid-feedback">Please enter a pickup address.</div>
+            </div>
+            <div class="mb-3">
+                <label for="showroom" class="form-label">Showroom</label>
+                <select class="form-select" id="showroom" name="showroom" required>
+                    <option value="" disabled selected>Select showroom</option>
+                    <option value="Rentigo Udupi">Rentigo Udupi</option>
+                    <option value="Rentigo Manipal">Rentigo Manipal</option>
+                    <option value="Rentigo Karkala">Rentigo Karkala</option>
+                </select>
+                <div class="invalid-feedback">Please select a showroom.</div>
+            </div>
+            <div class="mb-3">
+                <label for="mobile" class="form-label">Mobile Number</label>
+                <input type="tel" class="form-control" id="mobile" name="mobile" pattern="[0-9]{10}" placeholder="Enter 10-digit mobile number" required>
+                <div class="invalid-feedback">Please enter a valid 10-digit mobile number.</div>
+            </div>
+            <div class="mb-3">
+                <label for="booking_notes" class="form-label">Booking Notes (Optional)</label>
+                <textarea class="form-control" id="booking_notes" name="booking_notes" rows="3" placeholder="Any special requests or notes"></textarea>
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary" id="bookButton" disabled>Book Now</button>
+                <a href="{{ url_for('view_cars') }}" class="btn btn-secondary">Back to Vehicles</a>
+            </div>
+        </form>
+    {% elif not car.available %}
+        <div class="alert alert-warning mt-4">
+            This vehicle is currently not available for booking.
+        </div>
+    {% else %}
+        <div class="alert alert-info mt-4">
+            Please <a href="{{ url_for('login') }}">login</a> to book this vehicle.
+        </div>
+    {% endif %}
+</div>
+<script>
+    // Bootstrap form validation
+    (function () {
+        'use strict';
+        const forms = document.querySelectorAll('.needs-validation');
+        Array.from(forms).forEach(form => {
+            form.addEventListener('submit', event => {
+                if (!form.checkValidity()) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+            }, false);
+        });
+    })();
+</script>
+{% endblock %}

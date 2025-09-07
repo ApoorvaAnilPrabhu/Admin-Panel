@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Notifications</h2>
+        {% if notifications %}
+            <form action="{{ url_for('clear_notifications') }}" method="POST" onsubmit="return confirm('Are you sure you want to mark all notifications as read?');">
+                <button type="submit" class="btn btn-outline-danger">Clear Notifications</button>
+            </form>
+        {% endif %}
+    </div>
+    {% if notifications %}
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Message</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for notification in notifications %}
+                        <tr>
+                            <td>
+                                <a href="{% if notification.action in ['booking_created', 'booking_cancelled'] and session.role != 'admin' %}{{ url_for('user_bookings') }}{% elif notification.action in ['new_booking', 'booking_cancelled', 'booking_cancelled_by_user'] and session.role == 'admin' %}{{ url_for('admin_dashboard') }}{% elif notification.action in ['add_vehicle', 'vehicle_added'] %}{{ url_for('car_details', car_id=notification.additional_data.car_id) }}{% else %}#{% endif %}"
+                                   class="notification-item text-decoration-none {% if not notification.read %}fw-bold{% endif %}"
+                                   data-notification-id="{{ notification._id }}"
+                                   role="button">
+                                    {{ notification.message }}
+                                </a>
+                            </td>
+                            <td>{{ notification.timestamp.strftime('%d-%m-%Y %H:%M:%S') }}</td>
+                            <td>
+                                {% if notification.read %}
+                                    <span class="badge bg-success">Read</span>
+                                {% else %}
+                                    <span class="badge bg-warning">Unread</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="text-muted">You have no notifications.</p>
+    {% endif %}
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const notificationItems = document.querySelectorAll('.notification-item');
+            notificationItems.forEach(item => {
+                item.addEventListener('click', async (e) => {
+                    const notificationId = item.getAttribute('data-notification-id');
+                    if (notificationId && item.classList.contains('fw-bold')) {
+                        try {
+                            const response = await fetch(`/mark_notification_read/${notificationId}`, {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json'
+                                }
+                            });
+                            const result = await response.json();
+                            if (result.success) {
+                                item.classList.remove('fw-bold');
+                                const statusBadge = item.closest('tr').querySelector('.badge');
+                                if (statusBadge) {
+                                    statusBadge.classList.remove('bg-warning');
+                                    statusBadge.classList.add('bg-success');
+                                    statusBadge.textContent = 'Read';
+                                }
+                                // Update header badge if on another page
+                                const badge = document.querySelector('.notification-badge');
+                                if (badge) {
+                                    let count = parseInt(badge.textContent) - 1;
+                                    badge.textContent = count;
+                                    if (count <= 0) {
+                                        badge.remove();
+                                    }
+                                }
+                            } else {
+                                console.error('Failed to mark notification as read:', result.error);
+                            }
+                        } catch (error) {
+                            console.error('Error marking notification as read:', error);
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+{% endblock %}
